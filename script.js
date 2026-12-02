@@ -734,6 +734,24 @@ const I18N = {
   }
 };
 
+I18N.de.knowledgeIndexItems.push('AFIR und Netz');
+I18N.de.knowledgeCardTags.push('Regulierung');
+I18N.de.knowledgeCardTitles.push('AFIR und Netzanforderungen');
+I18N.de.knowledgeCardLeads.push('Die EU-Verordnung AFIR verbindet den Ausbau öffentlich zugänglicher Ladeinfrastruktur mit Anforderungen an digitale Vernetzung und intelligentes Laden. Was bedeutet das für Netzplanung, Ladeplätze und V2G?');
+I18N.de.knowledgeIndexItems.push('GEIG und Stellplätze');
+I18N.de.knowledgeCardTags.push('Immobilienrecht');
+I18N.de.knowledgeCardTitles.push('GEIG und Stellplätze');
+I18N.de.knowledgeCardLeads.push('Das deutsche Gebäude-Elektromobilitätsinfrastruktur-Gesetz regelt die Vorbereitung und Ausstattung von Stellplätzen an Wohn- und Nichtwohngebäuden. Was gilt für Neubau, Renovierung und Bestand?');
+
+I18N.en.knowledgeIndexItems.push('AFIR and the grid');
+I18N.en.knowledgeCardTags.push('Regulation');
+I18N.en.knowledgeCardTitles.push('AFIR and grid requirements');
+I18N.en.knowledgeCardLeads.push('The EU AFIR regulation combines the expansion of publicly accessible charging infrastructure with requirements for digital connectivity and smart charging. What does this mean for grid planning, charging sites and V2G?');
+I18N.en.knowledgeIndexItems.push('GEIG and parking spaces');
+I18N.en.knowledgeCardTags.push('Building regulation');
+I18N.en.knowledgeCardTitles.push('GEIG and parking spaces');
+I18N.en.knowledgeCardLeads.push('Germany’s Building Electromobility Infrastructure Act governs the preparation and equipment of parking spaces at residential and non-residential buildings. What applies to new buildings, renovations and existing properties?');
+
 function normalizeLanguage(value) {
   if (!value) return null;
   const normalized = value.toLowerCase();

@@ -207,11 +207,13 @@
       }
 
       .stream-grid > .topic-card:nth-child(9) {
-        grid-column: span 5;
+        grid-column: span 6;
       }
 
-      .stream-grid > .topic-card:nth-child(10) {
-        grid-column: span 7;
+      .stream-grid > .topic-card:nth-child(10),
+      .stream-grid > .topic-card:nth-child(11),
+      .stream-grid > .topic-card:nth-child(12) {
+        grid-column: span 6;
       }
     }
 
@@ -736,6 +738,10 @@
       gap: 8px;
     }
 
+    .detail-longread[hidden] {
+      display: none;
+    }
+
     .detail-longread h4 {
       margin: 0;
       font-family: Montserrat, sans-serif;
@@ -748,6 +754,33 @@
       font-size: 0.9rem;
       line-height: 1.58;
       color: #3f525d;
+    }
+
+    .detail-sources {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      font-size: 0.9rem;
+    }
+
+    .detail-sources a {
+      color: #16725f;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .detail-related a {
+      color: #16725f;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    :root[data-theme="dark"] .detail-related a {
+      color: #8edbc9;
+    }
+
+    :root[data-theme="dark"] .detail-sources a {
+      color: #8edbc9;
     }
 
     .detail-highlight-card {
@@ -819,6 +852,10 @@
       color: #173742;
     }
 
+    .detail-mode-btn[hidden] {
+      display: none;
+    }
+
     .detail-panel {
       display: grid;
       gap: 10px;
@@ -870,6 +907,107 @@
       font-family: Montserrat, sans-serif;
       font-size: 0.97rem;
       color: #1b3440;
+    }
+
+    .afir-compass {
+      display: grid;
+      gap: 12px;
+      color: #2f434f;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .afir-compass p {
+      margin: 0;
+    }
+
+    .afir-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: 10px;
+    }
+
+    .geig-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 640px) {
+      .geig-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .afir-card, .afir-result {
+      border: 1px solid rgba(36, 55, 68, 0.15);
+      border-radius: 12px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.8);
+      display: grid;
+      gap: 6px;
+    }
+
+    .afir-card strong {
+      color: #176f5e;
+    }
+
+    .afir-card {
+      align-content: start;
+    }
+
+    .afir-compass a {
+      color: #16725f;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .afir-questions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+      gap: 10px;
+    }
+
+    .afir-questions label {
+      display: grid;
+      align-content: start;
+      gap: 5px;
+      font-weight: 600;
+    }
+
+    .afir-questions select {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid #8da49e;
+      border-radius: 8px;
+      padding: 8px;
+      color: #203d39;
+      background: #fff;
+      font: inherit;
+    }
+
+    .afir-result ul {
+      margin: 0;
+      padding-left: 20px;
+      display: grid;
+      gap: 6px;
+    }
+
+    :root[data-theme="dark"] .afir-compass,
+    :root[data-theme="dark"] .afir-card,
+    :root[data-theme="dark"] .afir-result {
+      color: #d3e2e1;
+    }
+
+    :root[data-theme="dark"] .afir-card,
+    :root[data-theme="dark"] .afir-result,
+    :root[data-theme="dark"] .afir-questions select {
+      background: #1b2b30;
+      border-color: #50686a;
+      color: #e6f1ef;
+    }
+
+    :root[data-theme="dark"] .afir-card strong,
+    :root[data-theme="dark"] .afir-compass a {
+      color: #8edbc9;
     }
 
     .explain-list {
@@ -2014,6 +2152,8 @@
             <li>E-LKW-Hubs</li>
             <li>Tankstellen-Umrüstung</li>
             <li>Tiefgaragen-Umrüstung</li>
+            <li>AFIR und Netz</li>
+            <li>GEIG und Stellplätze</li>
           </ul>
         </div>
       </div>
@@ -2125,6 +2265,26 @@
             <span class="topic-link">Mehr zum Thema</span>
           </div>
         </article>
+
+        <article class="topic-card reveal-up" id="afir" data-topic="afir" role="button" tabindex="0" aria-expanded="false" aria-haspopup="dialog" aria-controls="wissen-topic-modal">
+          <div class="topic-media" data-bg="assets/AFIR-EU-original-HD.jpg"></div>
+          <div class="topic-body">
+            <span class="topic-tag">Regulierung</span>
+            <h3>AFIR und Netzanforderungen</h3>
+            <p>Die EU-Verordnung AFIR verbindet den Ausbau öffentlich zugänglicher Ladeinfrastruktur mit Anforderungen an digitale Vernetzung und intelligentes Laden. Was bedeutet das für Netzplanung, Ladeplätze und V2G?</p>
+            <span class="topic-link">Mehr zum Thema</span>
+          </div>
+        </article>
+
+        <article class="topic-card reveal-up" id="geig" data-topic="geig" role="button" tabindex="0" aria-expanded="false" aria-haspopup="dialog" aria-controls="wissen-topic-modal">
+          <div class="topic-media" data-bg="assets/GEIG-Bueropark.jpg"></div>
+          <div class="topic-body">
+            <span class="topic-tag">Immobilienrecht</span>
+            <h3>GEIG und Stellplätze</h3>
+            <p>Das deutsche Gebäude-Elektromobilitätsinfrastruktur-Gesetz regelt die Vorbereitung und Ausstattung von Stellplätzen an Wohn- und Nichtwohngebäuden. Was gilt für Neubau, Renovierung und Bestand?</p>
+            <span class="topic-link">Mehr zum Thema</span>
+          </div>
+        </article>
       </div>
 
       <section class="wissen-briefing reveal-up delay-6" aria-label="Wissenspfad">
@@ -2191,8 +2351,13 @@
         <button type="button" class="detail-mode-btn is-active" data-mode="easy" role="tab" aria-selected="true">Kernüberblick</button>
         <button type="button" class="detail-mode-btn" data-mode="customer" role="tab" aria-selected="false">Kundennutzen</button>
         <button type="button" class="detail-mode-btn" data-mode="numbers" role="tab" aria-selected="false">Zahlen & Optionen</button>
+        <button type="button" class="detail-mode-btn" data-mode="housing" role="tab" aria-selected="false" hidden>Wohngebäude</button>
+        <button type="button" class="detail-mode-btn" data-mode="parking" role="tab" aria-selected="false" hidden>Gewerbe & Parkplätze</button>
+        <button type="button" class="detail-mode-btn" data-mode="geig-check" role="tab" aria-selected="false" hidden>GEIG-Erstcheck</button>
+        <button type="button" class="detail-mode-btn" data-mode="geig-plan" role="tab" aria-selected="false" hidden>Projektplanung</button>
       </div>
       <section id="wissen-detail-panel" class="detail-panel" aria-live="polite"></section>
+      <section id="wissen-detail-sources" class="detail-longread" hidden></section>
       <div class="detail-actions">
         <span class="detail-note" id="wissen-detail-note">Wir unterstützen bei Analyse, Auslegung und Umsetzung.</span>
         <a id="wissen-detail-link" class="btn btn-primary" href="kontakt.html">Beratung anfragen</a>
@@ -2215,6 +2380,7 @@
       const detailHighlights = document.getElementById("wissen-detail-highlights");
       const detailLongread = document.getElementById("wissen-detail-longread");
       const detailPanel = document.getElementById("wissen-detail-panel");
+      const detailSources = document.getElementById("wissen-detail-sources");
       const modeButtons = Array.from(document.querySelectorAll(".detail-mode-btn"));
       const detailNote = document.getElementById("wissen-detail-note");
       const detailLink = document.getElementById("wissen-detail-link");
@@ -2223,11 +2389,68 @@
       let currentTopicKey = "";
       let currentMode = "easy";
 
-      if (!cards.length || !modal || !modalClose || !detailKicker || !detailTitle || !detailIntro || !detailFit || !detailHighlights || !detailLongread || !detailPanel || !modeButtons.length || !detailNote || !detailLink) {
+      if (!cards.length || !modal || !modalClose || !detailKicker || !detailTitle || !detailIntro || !detailFit || !detailHighlights || !detailLongread || !detailPanel || !detailSources || !modeButtons.length || !detailNote || !detailLink) {
         return;
       }
 
       const detailsDe = {
+        afir: {
+          kicker: "EU-Verordnung 2023/1804 (AFIR)",
+          title: "AFIR: Ladeplätze intelligent ins Stromnetz integrieren",
+          intro: "Die AFIR gilt seit dem 13. April 2024 unmittelbar in der EU. Sie enthält Ausbauziele für Mitgliedstaaten und technische sowie betriebliche Pflichten für öffentlich zugängliche Ladepunkte.",
+          longRead: [
+            "Ein Ladeprojekt verbindet Netzanschluss und Leistungssteuerung mit Nutzerzugang, Bezahlung und Datenbereitstellung. Entscheidend ist, diese Schnittstellen bereits in Ausschreibung, Betreibervertrag und Inbetriebnahme zu berücksichtigen.",
+            "Der AFIR-Kompass unterstützt bei der ersten Einordnung und zeigt konkrete nächste Schritte. Welche Anforderungen im Einzelfall gelten, hängt unter anderem von Zugänglichkeit, Errichtungsdatum und Standort ab; nationale Vorgaben und Netzanschlussbedingungen sind zusätzlich zu prüfen."
+          ],
+          fit: ["Ladepunktbetreiber", "Kommunen", "Ladeparks", "Netzplanung"],
+          highlights: [
+            { value: "13.04.2024", label: "AFIR gilt in der EU" },
+            { value: "Art. 5", label: "Vernetzung und intelligentes Laden" },
+            { value: "Art. 15", label: "Bewertung von Netzflexibilität und V2G" }
+          ],
+          easyPoints: [
+            "Öffentlich zugängliche Ladepunkte müssen digital vernetzt sein; für neu errichtete und bestimmte instand gesetzte Ladepunkte gilt die Pflicht zur Fähigkeit zum intelligenten Laden.",
+            "V2G ist eine mögliche Erweiterung, aber keine allgemeine AFIR-Pflicht für jeden Ladepunkt.",
+            "Netzanschluss, Steuerung, Ausbaureserve und nationale Vorgaben frühzeitig zusammen prüfen."
+          ],
+          customerCards: [
+            { title: "Ihr Vorteil", text: "Netzanschluss und intelligente Steuerung werden frühzeitig aufeinander abgestimmt." },
+            { title: "Ihr Risiko sinkt", text: "Anwendbare Betreiberpflichten und technische Schnittstellen werden im Projekt berücksichtigt." },
+            { title: "Ihr nächster Schritt", text: "Zugänglichkeit, Errichtungs- oder Instandsetzungsdatum und Netzbedingungen des Standorts prüfen." }
+          ],
+          note: "Die Übersicht ersetzt keine standortbezogene rechtliche und technische Prüfung.",
+          cta: "Ladeinfrastruktur beraten lassen",
+          sourcesTitle: "Quellen und weiterführende Informationen",
+          sources: [
+            { label: "EU-Verordnung 2023/1804 (EUR-Lex)", url: "https://eur-lex.europa.eu/eli/reg/2023/1804/oj?locale=de" },
+            { label: "Nationale Leitstelle Ladeinfrastruktur: AFIR", url: "https://nationale-leitstelle.de/bestand-ausbau/afir/" },
+            { label: "Nationale Leitstelle: Datenbereitstellung nach Art. 20", url: "https://nationale-leitstelle.de/aktuelles-service/newshub/umsetzung-von-art-20-afir-datex-ii-datenprofil-ist-ab-sofort-einsatzbereit/" },
+            { label: "Bundeswirtschaftsministerium: Bericht zur Flexibilität durch Elektrofahrzeuge", url: "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Publikationen/Energie/20241213-afir-bericht.pdf?__blob=publicationFile&v=6" }
+          ]
+        },
+        geig: {
+          kicker: "Deutsches Gebäude-Elektromobilitätsinfrastruktur-Gesetz",
+          title: "GEIG: Stellplätze für Elektromobilität vorbereiten",
+          intro: "Das GEIG regelt in Deutschland die Lade- und Leitungsinfrastruktur an Wohn- und Nichtwohngebäuden. Die Anforderungen unterscheiden sich nach Gebäude, Stellplätzen und Vorhaben.",
+          longRead: [
+            "Ob Neubau, größere Renovierung oder bestehendes Nichtwohngebäude: Entscheidend sind Gebäudezuordnung, Anzahl der relevanten Stellplätze und der Zeitpunkt des Vorhabens. Leitungsinfrastruktur, Vorverkabelung und betriebsbereite Ladepunkte sind unterschiedliche Ausbaustufen.",
+            "Für die Planung sollten Eigentümer Anschlussleistung, Leitungswege, Barrierefreiheit und spätere Ausbauschritte frühzeitig abstimmen. Übergangsregelungen und Ausnahmen sind anhand des konkreten Projekts zu prüfen."
+          ],
+          fit: ["Wohnungsgesellschaften", "Immobilieneigentümer", "Gewerbe", "Kommunen"],
+          highlights: [
+            { value: "Wohngebäude", label: "Neubau und größere Renovierung" },
+            { value: "Nichtwohnen", label: "Auch Bestandspflichten prüfen" },
+            { value: "2027", label: "GEIG-Novelle und Übergangsregeln" }
+          ],
+          note: "Die Übersicht ersetzt keine standortbezogene rechtliche und technische Prüfung.",
+          cta: "Stellplatzkonzept besprechen",
+          sourcesTitle: "Quellen und weiterführende Informationen",
+          sources: [
+            { label: "GEIG: Gesetzestext", url: "https://www.gesetze-im-internet.de/geig/" },
+            { label: "Bundesgesetzblatt: GEIG-Änderung ab 2027", url: "https://www.recht.bund.de/bgbl/1/2026/226/regelungstext.pdf?__blob=publicationFile" },
+            { label: "DIHK: GEIG-Pflichten und Übergang ab 2027", url: "https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/elektromobilitaetsinfrastruktur-an-gebaeuden-das-gilt-ab-2027-192330" }
+          ]
+        },
         netz: {
           kicker: "Netzanschluss",
           title: "Kerninformation: Ausreichende Leistung am richtigen Standort",
@@ -2601,6 +2824,63 @@
       };
 
       const detailsEn = {
+        afir: {
+          kicker: "EU Regulation 2023/1804 (AFIR)",
+          title: "AFIR: Integrating charging points intelligently into the grid",
+          intro: "AFIR has applied directly across the EU since 13 April 2024. It sets deployment targets for Member States and technical and operational obligations for publicly accessible charging points.",
+          longRead: [
+            "A charging project connects grid capacity and power management with user access, payment and data provision. These interfaces should be considered early in procurement, operator agreements and commissioning.",
+            "The AFIR compass provides initial guidance and practical next steps. Applicable requirements depend on factors such as accessibility, construction date and location; national rules and grid connection conditions must also be assessed."
+          ],
+          fit: ["Charging operators", "Municipalities", "Charging hubs", "Grid planning"],
+          highlights: [
+            { value: "13 Apr 2024", label: "AFIR applies across the EU" },
+            { value: "Art. 5", label: "Connectivity and smart charging" },
+            { value: "Art. 15", label: "Grid flexibility and V2G assessment" }
+          ],
+          easyPoints: [
+            "Publicly accessible charging points must be digitally connected; smart charging capability is required for newly built and certain renovated points.",
+            "V2G is a possible extension, not a general AFIR requirement for every charging point.",
+            "Assess grid connection, control, expansion reserves and national requirements early."
+          ],
+          customerCards: [
+            { title: "Your benefit", text: "Grid connection and smart control are coordinated early." },
+            { title: "Lower risk", text: "Applicable operator obligations and technical interfaces are considered during the project." },
+            { title: "Your next step", text: "Check site accessibility, construction or renovation date and grid conditions." }
+          ],
+          note: "This overview does not replace a site-specific legal and technical assessment.",
+          cta: "Discuss your charging infrastructure",
+          sourcesTitle: "Sources and further information",
+          sources: [
+            { label: "EU Regulation 2023/1804 (EUR-Lex)", url: "https://eur-lex.europa.eu/eli/reg/2023/1804/oj?locale=en" },
+            { label: "National Charging Infrastructure Centre: AFIR (German)", url: "https://nationale-leitstelle.de/bestand-ausbau/afir/" },
+            { label: "National Charging Infrastructure Centre: Article 20 data provision (German)", url: "https://nationale-leitstelle.de/aktuelles-service/newshub/umsetzung-von-art-20-afir-datex-ii-datenprofil-ist-ab-sofort-einsatzbereit/" },
+            { label: "Federal Ministry for Economic Affairs: EV flexibility report (German)", url: "https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Publikationen/Energie/20241213-afir-bericht.pdf?__blob=publicationFile&v=6" }
+          ]
+        },
+        geig: {
+          kicker: "German Building Electromobility Infrastructure Act",
+          title: "GEIG: Preparing parking spaces for electric mobility",
+          intro: "Germany’s GEIG governs charging and cable infrastructure at residential and non-residential buildings. Requirements depend on the building, parking spaces and project.",
+          longRead: [
+            "For new construction, major renovations and existing non-residential buildings, the building association, number of relevant parking spaces and project date matter. Cable infrastructure, pre-wiring and operational charging points are distinct stages.",
+            "Owners should coordinate grid capacity, cable routes, accessibility and future expansion early. Transitional provisions and exceptions must be assessed for each project."
+          ],
+          fit: ["Housing providers", "Property owners", "Businesses", "Municipalities"],
+          highlights: [
+            { value: "Residential", label: "New buildings and major renovations" },
+            { value: "Non-residential", label: "Also check existing buildings" },
+            { value: "2027", label: "GEIG amendment and transitional rules" }
+          ],
+          note: "This overview does not replace a site-specific legal and technical assessment.",
+          cta: "Discuss your parking strategy",
+          sourcesTitle: "Sources and further information",
+          sources: [
+            { label: "GEIG: statutory text (German)", url: "https://www.gesetze-im-internet.de/geig/" },
+            { label: "Federal Law Gazette: GEIG amendment from 2027 (German)", url: "https://www.recht.bund.de/bgbl/1/2026/226/regelungstext.pdf?__blob=publicationFile" },
+            { label: "DIHK: GEIG requirements and transition from 2027 (German)", url: "https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/elektromobilitaetsinfrastruktur-an-gebaeuden-das-gilt-ab-2027-192330" }
+          ]
+        },
         netz: {
           kicker: "Grid connection",
           title: "Core insight: Sufficient capacity at the right location",
@@ -3010,6 +3290,355 @@
         }
       };
 
+      const regulatoryContent = {
+        de: {
+          tabs: { easy: "Anforderungen", numbers: "Zahlen & Fristen", customer: "Standort-Check" },
+          requirementsTitle: "Was gilt für öffentlich zugängliche Ladepunkte?",
+          requirements: [
+            { title: "Digital & intelligent", text: "Öffentliche Ladepunkte müssen vernetzt sein; für nach dem 13.04.2024 errichtete oder nach dem 14.10.2024 instand gesetzte Punkte ist intelligentes Laden vorzusehen (Art. 5 Abs. 7–8)." },
+            { title: "Bezahlen & Daten", text: "Ad-hoc-Zahlung, Preistransparenz und Datenbereitstellung sind zu prüfen. Für neue kostenpflichtige Ladepunkte ab 50 kW ist Kartenlesen erforderlich; darunter ist auch eine sichere Online-Zahlung möglich (Art. 5 und 20)." },
+            { title: "DC & V2G", text: "Öffentliche DC-Ladepunkte benötigen ein fest installiertes Kabel. V2G ist keine pauschale Pflicht für jeden Ladepunkt (Art. 5 Abs. 10 und Art. 15)." }
+          ],
+          geig: {
+          tabs: { housing: "Wohngebäude", parking: "Gewerbe & Parkplätze", "geig-check": "GEIG-Erstcheck", "geig-plan": "Projektplanung" },
+          housingTitle: "Wohngebäude & Wohnungsgesellschaften · GEIG",
+          housingIntro: "Deutschland: Das GEIG regelt gebäudebezogene Stellplätze. Es ist von den AFIR-Pflichten für öffentlich zugängliche Ladepunkte zu unterscheiden.",
+          housing: [
+            { title: "Bis 31.12.2026 · Neubau", text: "Ab sechs relevanten Stellplätzen: Alle Stellplätze mit Leitungsinfrastruktur ausstatten. Ein Ladepunkt ist nach § 6 GEIG nicht zusätzlich vorgeschrieben." },
+            { title: "Bis 31.12.2026 · Renovierung", text: "Ab elf relevanten Stellplätzen: Bei einer größeren Gebäuderenovierung, die den Parkplatz oder die relevante Elektroinfrastruktur umfasst, alle Stellplätze mit Leitungsinfrastruktur ausstatten (§ 8 GEIG)." },
+            { title: "Ab 01.01.2027 · Neubau", text: "Ab vier relevanten Stellplätzen: Jeweils mindestens 50 % der barrierefreien und nicht barrierefreien Plätze vorverkabeln, übrige mit Leitungsinfrastruktur ausstatten und mindestens einen Ladepunkt errichten (§ 6 GEIG n. F.)." },
+            { title: "Ab 01.01.2027 · Renovierung", text: "Ab vier relevanten Stellplätzen: Bei einschlägiger größerer Gebäuderenovierung jeweils mindestens 50 % der barrierefreien und nicht barrierefreien Plätze vorverkabeln und die übrigen mit Leitungsinfrastruktur ausstatten. Ein zusätzlicher Ladepunkt ist nach § 8 GEIG n. F. nicht vorgeschrieben." }
+          ],
+          housingNote: "Leitungsinfrastruktur bereitet Leitungswege vor; Vorverkabelung geht darüber hinaus. Beides ist nicht gleichbedeutend mit einem betriebsbereiten Ladepunkt.",
+          propertyTitle: "Gewerbegebäude & zugehörige Parkplätze · GEIG",
+          propertyIntro: "Die folgenden Schwellen betreffen Stellplätze innerhalb des Gebäudes oder angrenzend an das Gebäude – nicht pauschal jeden eigenständigen Parkplatz.",
+          property: [
+            { title: "Bis 31.12.2026 · Neubau", text: "Ab sieben relevanten Stellplätzen: Mindestens jeden dritten Platz mit Leitungsinfrastruktur ausstatten und mindestens einen Ladepunkt errichten (§ 7 GEIG)." },
+            { title: "Bis 31.12.2026 · Renovierung", text: "Ab elf relevanten Stellplätzen: Bei einschlägiger größerer Renovierung mindestens jeden fünften Platz mit Leitungsinfrastruktur ausstatten und mindestens einen Ladepunkt errichten (§ 9 GEIG)." },
+            { title: "Ab 01.01.2027 · Neubau / Renovierung", text: "Ab sechs relevanten Stellplätzen: Jeweils mindestens 50 % der barrierefreien und nicht barrierefreien Plätze vorverkabeln, übrige mit Leitungsinfrastruktur ausstatten und mindestens einen Ladepunkt je fünf Plätze errichten. Für überwiegend Verwaltungs-, Kommunikations- und Organisationszwecken dienende Gebäude gilt eine höhere Quote (§§ 7, 9 GEIG n. F.)." },
+            { title: "Bestand · mehr als 20 Stellplätze", text: "Ab 21 relevanten Stellplätzen: Derzeit ist grundsätzlich ein Ladepunkt erforderlich. Ab 2027 grundsätzlich ein Ladepunkt je zehn Plätze oder jeweils mindestens 50 % der barrierefreien und nicht barrierefreien Plätze mit Leitungsinfrastruktur ausstatten; Sonder- und Übergangsregeln beachten (§ 10 GEIG)." }
+          ],
+          propertyNote: "Planungspraxis: Stellplätze nach Gebäudezuordnung und Barrierefreiheit erfassen, Anschlussleistung und Ausbaureserve prüfen sowie Betreiber- und Abrechnungskonzept festlegen.",
+          transitionNote: "Rechtsstand: 02.12.2026. Ab 2027 gelten neue Vorgaben. Für Vorhaben mit Bauantrag, bauaufsichtlicher Zustimmung oder Bauanzeige vor 2027 gelten für §§ 6–9 grundsätzlich Übergangsregeln; auch Ausnahmen, Sonderfälle und nationale Anschlussbedingungen prüfen. Keine Rechtsberatung.",
+          },
+          timelineTitle: "Ausbauziele im TEN-V-Kernstraßennetz",
+          timelineIntro: "Für öffentlich zugängliche Ladestandorte für Pkw und leichte Nutzfahrzeuge: grundsätzlich höchstens 60 km Abstand je Fahrtrichtung.",
+          timeline: [
+            { title: "Bis 31.12.2025", text: "Mindestens 400 kW Gesamtleistung je Ladestandort und mindestens ein Ladepunkt mit 150 kW." },
+            { title: "Bis 31.12.2027", text: "Mindestens 600 kW Gesamtleistung je Ladestandort und mindestens zwei Ladepunkte mit jeweils 150 kW." }
+          ],
+          timelineNote: "Dies sind Ausbauziele für Mitgliedstaaten, keine pauschalen Vorgaben für jeden Ladeplatz. Die AFIR sieht Ausnahmen und besondere Bedingungen vor; für schwere Nutzfahrzeuge gelten eigene Ziele. (Art. 3 Abs. 4–9 und Art. 4)",
+          checkTitle: "Erste Orientierung für Ihren Ladepunkt",
+          checkIntro: "Beantworten Sie die Fragen für einen konkreten Ladepunkt. Auch ein Ladepunkt auf privatem Grund kann öffentlich zugänglich sein.",
+          publicQuestion: "Ist der Ladepunkt öffentlich zugänglich?",
+          builtQuestion: "Wurde er nach dem 13. April 2024 errichtet?",
+          renovatedQuestion: "Wurde er nach dem 14. Oktober 2024 instand gesetzt?",
+          networkQuestion: "Liegt der Standort am TEN-V-Kernstraßennetz?",
+          unknown: "Bitte auswählen / unbekannt", yes: "Ja", no: "Nein",
+          resultTitle: "Ihre erste Einordnung",
+          publicYes: "Digitale Vernetzung ist für öffentlich zugängliche Ladepunkte erforderlich (Art. 5 Abs. 7).",
+          publicNo: "Die hier erläuterten Betreiberpflichten nach Art. 5 Abs. 7 und 8 betreffen öffentlich zugängliche Ladepunkte. Andere Vorschriften können dennoch gelten.",
+          publicUnknown: "Öffentliche Zugänglichkeit klären: Privater Grund oder Zugangsbeschränkungen schließen sie nicht automatisch aus (Art. 2).",
+          smartYes: "Fähigkeit zum intelligenten Laden ist nach Art. 5 Abs. 8 erforderlich, sofern der Ladepunkt öffentlich zugänglich ist.",
+          smartNo: "Nach Ihren Angaben ist die datumsbezogene Voraussetzung für Art. 5 Abs. 8 nicht erfüllt. Andere Anforderungen und spätere Instandsetzungen gesondert prüfen.",
+          smartUnknown: "Errichtungs- und Instandsetzungsdatum klären: Beide Angaben entscheiden über die datumsbezogene Anwendbarkeit von Art. 5 Abs. 8.",
+          networkYes: "Für das TEN-V-Kernstraßennetz gelten Ausbauziele für Mitgliedstaaten; Standort, Fahrtrichtung und mögliche Ausnahmen separat prüfen (Art. 3 und 4).",
+          networkNo: "Auch außerhalb des TEN-V-Kernnetzes können Ausbauziele und andere Anforderungen gelten, etwa im TEN-V-Gesamtnetz (Art. 3 und 4).",
+          networkUnknown: "Die Lage im TEN-V-Netz prüfen, um relevante Ausbauziele und Ausnahmen einzuordnen (Art. 3 und 4).",
+          disclaimer: "Unverbindliche Erstorientierung, keine vollständige Compliance- oder Rechtsprüfung. Nationale Vorgaben, Netzanschlussbedingungen und weitere AFIR-Pflichten gesondert prüfen.",
+          nextTitle: "Nächste Schritte für Ihre Planung",
+          nextPublic: "Ladepunktliste mit Leistung, Errichtungs- und Instandsetzungsdatum erstellen; Backend, Zahlungsweg, Preisangaben und Datenbereitstellung mit dem Betreiber abstimmen.",
+          nextPrivate: "Zugangs- und Betriebskonzept dokumentieren und nationale Vorgaben sowie Netzanschlussbedingungen unabhängig von diesem Check prüfen.",
+          nextUnknown: "Zugangsregeln und Nutzerkreis dokumentieren; die öffentliche Zugänglichkeit anhand der Definition in Art. 2 bewerten.",
+          nextSmart: "Steuerung und Schnittstellen mit Hersteller, Backend-Anbieter und Netzbetreiber abstimmen; Funktionsnachweis für die Inbetriebnahme vorsehen.",
+          nextNetwork: "Bei der Standortplanung den zuständigen Netzbetreiber früh zu Anschlussleistung, Ausbaureserve und Zeitplan einbinden."
+        },
+        en: {
+          tabs: { easy: "Requirements", numbers: "Figures & deadlines", customer: "Site check" },
+          requirementsTitle: "What applies to publicly accessible charging points?",
+          requirements: [
+            { title: "Connected & smart", text: "Public charging points must be digitally connected; smart charging capability is required for points built after 13 April 2024 or renovated after 14 October 2024 (Art. 5(7)–(8))." },
+            { title: "Payment & data", text: "Check ad-hoc payment, price transparency and data provision. New paid points of 50 kW or more require card acceptance; below 50 kW, secure online payment is also allowed (Arts. 5 and 20)." },
+            { title: "DC & V2G", text: "Public DC points require a fixed cable. V2G is not a blanket requirement for every charging point (Arts. 5(10) and 15)." }
+          ],
+          geig: {
+          tabs: { housing: "Residential buildings", parking: "Commercial & parking", "geig-check": "GEIG initial check", "geig-plan": "Project planning" },
+          housingTitle: "Residential buildings & housing providers · GEIG",
+          housingIntro: "Germany: GEIG governs parking associated with buildings. It is separate from AFIR obligations for publicly accessible charging points.",
+          housing: [
+            { title: "Through 31 Dec 2026 · New buildings", text: "From six relevant spaces: Provide cable infrastructure for every space. GEIG § 6 does not additionally require a charging point." },
+            { title: "Through 31 Dec 2026 · Renovation", text: "From eleven relevant spaces: For a major building renovation covering the car park or relevant electrical infrastructure, provide cable infrastructure for every space (GEIG § 8)." },
+            { title: "From 1 Jan 2027 · New buildings", text: "From four relevant spaces: Pre-wire at least 50% each of accessible and non-accessible spaces, provide cable infrastructure for the rest and install at least one charging point (GEIG § 6 as amended)." },
+            { title: "From 1 Jan 2027 · Renovation", text: "From four relevant spaces: For qualifying major building renovations, pre-wire at least 50% each of accessible and non-accessible spaces and provide cable infrastructure for the rest. No additional charging point is required under GEIG § 8 as amended." }
+          ],
+          housingNote: "Cable infrastructure prepares cable routes; pre-wiring goes further. Neither is equivalent to an operational charging point.",
+          propertyTitle: "Commercial buildings & associated parking · GEIG",
+          propertyIntro: "These German thresholds concern spaces inside or adjacent to the building, not automatically every standalone car park.",
+          property: [
+            { title: "Through 31 Dec 2026 · New buildings", text: "From seven relevant spaces: Provide cable infrastructure for at least one in three spaces and install at least one charging point (GEIG § 7)." },
+            { title: "Through 31 Dec 2026 · Renovation", text: "From eleven relevant spaces: For a qualifying major renovation, provide cable infrastructure for at least one in five spaces and install at least one charging point (GEIG § 9)." },
+            { title: "From 1 Jan 2027 · New / renovated", text: "From six relevant spaces: Pre-wire at least 50% each of accessible and non-accessible spaces, provide cable infrastructure for the rest and install at least one charging point per five spaces. A higher ratio applies to buildings primarily used for administration, communication and organisational activities (GEIG §§ 7, 9 as amended)." },
+            { title: "Existing buildings · over 20 spaces", text: "From 21 relevant spaces: One charging point is currently generally required. From 2027, generally provide one per ten spaces or cable infrastructure for at least 50% each of accessible and non-accessible spaces; special and transitional rules apply (GEIG § 10)." }
+          ],
+          propertyNote: "Planning: record building association and accessibility of spaces, assess grid capacity and expansion reserves, and define operating and billing arrangements.",
+          transitionNote: "Legal status: 2 Dec 2026. New requirements apply from 2027. Projects with a building application, approval request or notification before 2027 are generally subject to transitional rules for §§ 6–9; check exceptions, special cases and national grid connection conditions. Not legal advice.",
+          },
+          timelineTitle: "TEN-T core road network deployment targets",
+          timelineIntro: "For publicly accessible charging pools for cars and light-duty vehicles: generally no more than 60 km apart in each direction.",
+          timeline: [
+            { title: "By 31 Dec 2025", text: "At least 400 kW total power per charging pool and at least one charging point of 150 kW." },
+            { title: "By 31 Dec 2027", text: "At least 600 kW total power per charging pool and at least two charging points of 150 kW each." }
+          ],
+          timelineNote: "These are deployment targets for Member States, not blanket requirements for every charging point. AFIR provides exceptions and special conditions; separate targets apply to heavy-duty vehicles. (Art. 3(4)–(9) and Art. 4)",
+          checkTitle: "Initial guidance for your charging point",
+          checkIntro: "Answer for one specific charging point. A charging point on private property may still be publicly accessible.",
+          publicQuestion: "Is the charging point publicly accessible?",
+          builtQuestion: "Was it built after 13 April 2024?",
+          renovatedQuestion: "Was it renovated after 14 October 2024?",
+          networkQuestion: "Is the site on the TEN-T core road network?",
+          unknown: "Please select / unknown", yes: "Yes", no: "No",
+          resultTitle: "Your initial assessment",
+          publicYes: "Digital connectivity is required for publicly accessible charging points (Art. 5(7)).",
+          publicNo: "The operator obligations described here under Art. 5(7) and (8) concern publicly accessible charging points. Other rules may still apply.",
+          publicUnknown: "Confirm public accessibility: private property or access restrictions do not automatically rule it out (Art. 2).",
+          smartYes: "Smart charging capability is required under Art. 5(8) if the charging point is publicly accessible.",
+          smartNo: "Based on your answers, the date condition for Art. 5(8) is not met. Assess other requirements and any future renovation separately.",
+          smartUnknown: "Confirm both construction and renovation dates to determine whether the date condition in Art. 5(8) applies.",
+          networkYes: "TEN-T core road network deployment targets apply to Member States; assess location, direction and possible exceptions separately (Art. 3 and 4).",
+          networkNo: "Deployment targets and other requirements can also apply outside the TEN-T core network, for example on the comprehensive network (Art. 3 and 4).",
+          networkUnknown: "Check the site's position in the TEN-T network to identify relevant deployment targets and exceptions (Art. 3 and 4).",
+          disclaimer: "Non-binding initial guidance, not a complete compliance or legal assessment. Assess national rules, grid connection conditions and other AFIR obligations separately.",
+          nextTitle: "Next steps for your project",
+          nextPublic: "Create a charging point inventory with power, construction and renovation dates; agree backend, payment, price display and data provision with the operator.",
+          nextPrivate: "Document access and operating arrangements and assess national requirements and grid connection conditions independently of this check.",
+          nextUnknown: "Document access rules and intended users; assess public accessibility against the definition in Art. 2.",
+          nextSmart: "Coordinate controls and interfaces with the manufacturer, backend provider and grid operator; plan a functional test for commissioning.",
+          nextNetwork: "Engage the grid operator early on connection capacity, expansion reserve and schedule."
+        }
+      };
+
+      const geigCheckCopy = {
+        de: {
+          title: "GEIG-Erstcheck für Ihr Gebäude",
+          intro: "Für ein Gebäude in Deutschland: Wählen Sie die Zahl der relevanten Stellplätze innerhalb des Gebäudes oder auf dem angrenzenden Parkplatz. Diese Bereiche sind getrennt zu prüfen und nicht zusammenzuzählen.",
+          unknown: "Bitte auswählen / unbekannt",
+          questions: [
+            { key: "building", label: "Welche Art von Gebäude?", options: [["housing", "Wohngebäude"], ["commercial", "Nichtwohngebäude"], ["mixed", "Gemischt genutzt / unklar"]] },
+            { key: "project", label: "Welche Situation?", options: [["new", "Neubau"], ["renovation", "Größere Gebäuderenovierung"], ["existing", "Bestand ohne größere Gebäuderenovierung"]] },
+            { key: "spaces", label: "Wie viele relevante Stellplätze?", options: [["3", "0–3"], ["5", "4–5"], ["6", "6"], ["10", "7–10"], ["20", "11–20"], ["21", "Mehr als 20"]] },
+            { key: "period", label: "Maßgeblicher Zeitpunkt für Neubau / Renovierung: Bauantrag, Zustimmung, Anzeige oder ggf. Ausführungsbeginn", options: [["old", "18.03.2021–31.12.2026"], ["new", "Ab 01.01.2027"], ["earlier", "Vor dem 18.03.2021"], ["unknown", "Noch nicht geklärt"]] },
+            { key: "renovation", label: "Werden mehr als 25 % der Gebäudehülle renoviert und umfasst die Renovierung den Parkplatz oder die relevante Elektroinfrastruktur?", options: [["yes", "Ja, beides"], ["no", "Nein"], ["unknown", "Unklar"]] }
+          ],
+          resultTitle: "Ihre erste Einordnung",
+          incomplete: "Bitte Gebäudeart, Situation und Stellplatzbereich auswählen. Für Neubau und Renovierung ist außerdem der maßgebliche Zeitpunkt des Vorhabens wichtig.",
+          mixed: "Bei gemischter Nutzung ist die Zuordnung nach § 11 GEIG gesondert zu prüfen; der Check berechnet hierfür keine Schwelle.",
+          periodNeeded: "Maßgeblichen Zeitpunkt klären: Bei genehmigungspflichtigen Vorhaben zählt insbesondere Bauantrag, Zustimmungsantrag oder Bauanzeige; für andere Vorhaben gelten besondere Regeln. Übergangsregelungen nach § 16 prüfen.",
+          earlier: "Für Vorhaben vor dem 18.03.2021 gelten besondere Übergangsregeln. Spätere Renovierungen und mögliche Bestandspflichten gesondert prüfen.",
+          renovationNeeded: "Bitte klären, ob mehr als 25 % der Gebäudehülle renoviert werden und die Gebäuderenovierung den Parkplatz oder die jeweils relevante elektrische Infrastruktur umfasst (§ 2 Nr. 5, §§ 8–9 GEIG).",
+          renovationNo: "Die ausgewählte Renovierung erfüllt nach Ihren Angaben nicht die abgefragte Voraussetzung für §§ 8–9. Bei Nichtwohngebäuden können dennoch Bestandspflichten nach § 10 gelten; gesondert prüfen.",
+          below: "Die ausgewählte Stellplatzzahl erreicht die für diese Konstellation betrachtete Schwelle nicht. Andere Vorschriften, Ausnahmen und die genaue Gebäudezuordnung sind gesondert zu prüfen.",
+          residentialExisting: "Für Wohngebäude ohne größere Renovierung sieht das GEIG in dieser Übersicht keine allgemeine Nachrüstpflicht vor. Bereits ausgelöste Pflichten aus Neubau oder Renovierung sowie andere Vorgaben und individuelle Ansprüche können weiterhin gelten.",
+          existing: "Bei mehr als 20 relevanten Stellplätzen ist § 10 für Nichtwohngebäude zu prüfen:",
+          renovationExisting: "Unabhängig vom Ergebnis zur Renovierung sind für dieses bestehende Nichtwohngebäude mit mehr als 20 relevanten Stellplätzen auch mögliche Bestandspflichten nach § 10 GEIG gesondert zu prüfen:",
+          qualifies: "Für Ihre Angaben ist grundsätzlich folgende Regelung relevant:",
+          followup: "Nächster Schritt: Stellplatzzuordnung und Barrierefreiheit dokumentieren; Antrags- bzw. Ausführungszeitpunkt, Ausnahmen, Netzanschluss und vorhandene Ladeinfrastruktur mit Fachplanern prüfen.",
+          disclaimer: "Unverbindliche Erstorientierung, keine vollständige Rechts- oder Complianceprüfung. Insbesondere gemischte Nutzung, KMU-, Kosten-, öffentliche Gebäude- und Übergangsausnahmen werden nicht abschließend bewertet. Rechtsstand: 02.12.2026.",
+          planTitle: "Vom Erstcheck zum umsetzbaren Projekt",
+          planIntro: "Diese Schritte helfen, Anforderungen, Kosten und späteren Ausbau gemeinsam zu planen.",
+          plan: [
+            { title: "01 · Bestand aufnehmen", text: "Gebäudezuordnung, Stellplätze und barrierefreie Plätze dokumentieren; Bauantrag, Renovierungsumfang und vorhandene Ladepunkte erfassen." },
+            { title: "02 · Regelwerk prüfen", text: "GEIG-Schwellen, Übergangsregelungen und mögliche Ausnahmen für das konkrete Vorhaben prüfen. Bei öffentlich zugänglichen Ladepunkten zusätzlich AFIR berücksichtigen." },
+            { title: "03 · Netz & Ausbau planen", text: "Anschlussleistung, Zählerplätze, Schutztechnik, Trassen und Lastmanagement mit Elektrofachplanung und Netzbetreiber abstimmen; Ausbaureserve vorsehen." },
+            { title: "04 · Betrieb festlegen", text: "Zugangsberechtigung, Abrechnung, Eigentum, Wartung und Kostenverteilung früh vereinbaren und die Funktionsprüfung bei Inbetriebnahme dokumentieren." }
+          ]
+        },
+        en: {
+          title: "GEIG initial check for your building",
+          intro: "For a building in Germany: select the relevant spaces inside the building or in its adjacent car park. Assess these areas separately; do not combine them.",
+          unknown: "Select / unknown",
+          questions: [
+            { key: "building", label: "Building type?", options: [["housing", "Residential"], ["commercial", "Non-residential"], ["mixed", "Mixed-use / uncertain"]] },
+            { key: "project", label: "Which situation?", options: [["new", "New building"], ["renovation", "Major building renovation"], ["existing", "Existing building without major building renovation"]] },
+            { key: "spaces", label: "How many relevant spaces?", options: [["3", "0–3"], ["5", "4–5"], ["6", "6"], ["10", "7–10"], ["20", "11–20"], ["21", "More than 20"]] },
+            { key: "period", label: "Relevant date for new builds / renovations: application, approval request, notification or, where applicable, start of construction", options: [["old", "18 Mar 2021–31 Dec 2026"], ["new", "From 1 Jan 2027"], ["earlier", "Before 18 Mar 2021"], ["unknown", "Not yet determined"]] },
+            { key: "renovation", label: "Does the building renovation cover more than 25% of the building envelope and include the car park or relevant electrical infrastructure?", options: [["yes", "Yes, both"], ["no", "No"], ["unknown", "Uncertain"]] }
+          ],
+          resultTitle: "Your initial assessment",
+          incomplete: "Select the building type, situation and parking range. For new buildings and renovations the relevant project date is also needed.",
+          mixed: "Mixed-use buildings require a separate classification under GEIG § 11; this check does not calculate their threshold.",
+          periodNeeded: "Determine the relevant date: for permit-based projects, this is particularly the application, approval request or notification date; other projects have special rules. Check GEIG § 16 transitional provisions.",
+          earlier: "Special transitional rules apply to projects before 18 March 2021. Assess later renovations and possible existing-building obligations separately.",
+          renovationNeeded: "Confirm whether the building renovation covers more than 25% of the building envelope and includes the car park or relevant electrical infrastructure (GEIG § 2 no. 5, §§ 8–9).",
+          renovationNo: "Based on your answer, the selected renovation does not satisfy the condition asked about under §§ 8–9. Existing-building obligations under § 10 may still apply to non-residential buildings and require separate review.",
+          below: "The selected number of spaces does not reach the threshold considered for this scenario. Assess other rules, exceptions and building association separately.",
+          residentialExisting: "For residential buildings without major renovation, this overview identifies no general GEIG retrofit obligation. Obligations already triggered by construction or renovation, other rules and individual rights may still apply.",
+          existing: "For more than 20 relevant spaces, check GEIG § 10 for non-residential buildings:",
+          renovationExisting: "Regardless of the renovation result, separately check possible GEIG § 10 existing-building obligations for this non-residential building with more than 20 relevant spaces:",
+          qualifies: "Based on your answers, the following rule is generally relevant:",
+          followup: "Next: document space association and accessibility; review application or construction date, exceptions, grid connection and existing charging infrastructure with qualified planners.",
+          disclaimer: "Non-binding initial guidance, not a complete legal or compliance assessment. In particular, mixed use, SME, cost, public-building and transitional exceptions are not fully assessed. Legal status: 2 Dec 2026.",
+          planTitle: "From initial check to a deliverable project",
+          planIntro: "These steps help align requirements, costs and future expansion.",
+          plan: [
+            { title: "01 · Survey the site", text: "Document building association, parking and accessible spaces; record the building application, renovation scope and existing charging points." },
+            { title: "02 · Review requirements", text: "Assess GEIG thresholds, transitional provisions and exceptions for the project. Also consider AFIR for publicly accessible charging points." },
+            { title: "03 · Plan grid & expansion", text: "Coordinate connection capacity, metering, protection, cable routes and load management with electrical planners and the grid operator; allow for expansion." },
+            { title: "04 · Define operations", text: "Agree access rights, billing, ownership, maintenance and cost allocation early; document functional testing at commissioning." }
+          ]
+        }
+      };
+
+      let afirAnswers = { public: "", built: "", renovated: "", network: "" };
+      let geigAnswers = { building: "", project: "", spaces: "", period: "", renovation: "" };
+
+      function updateGeigResult() {
+        const copy = geigCheckCopy[getActiveLang()];
+        const rules = regulatoryContent[getActiveLang()].geig;
+        const answers = geigAnswers;
+        let result;
+        if (answers.building === "mixed") {
+          result = copy.mixed;
+        } else if (!answers.building || !answers.project || !answers.spaces) {
+          result = copy.incomplete;
+        } else if (answers.project === "existing") {
+          result = answers.building === "housing" ? copy.residentialExisting
+            : answers.spaces === "21" ? copy.existing + " " + rules.property[3].text
+            : copy.below;
+        } else if (!answers.period || answers.period === "unknown") {
+          result = copy.periodNeeded;
+        } else if (answers.period === "earlier") {
+          result = copy.earlier;
+        } else if (answers.project === "renovation" && (!answers.renovation || answers.renovation === "unknown")) {
+          result = copy.renovationNeeded;
+        } else if (answers.project === "renovation" && answers.renovation === "no") {
+          result = copy.renovationNo;
+        } else {
+          const spaces = Number(answers.spaces);
+          const isNewRules = answers.period === "new";
+          const isHousing = answers.building === "housing";
+          const isRenovation = answers.project === "renovation";
+          const threshold = isNewRules ? (isHousing ? 3 : 5) : isRenovation ? 10 : isHousing ? 5 : 6;
+          if (spaces <= threshold) {
+            result = copy.below;
+          } else {
+            const rule = isHousing ? rules.housing[isNewRules ? (isRenovation ? 3 : 2) : (isRenovation ? 1 : 0)]
+              : rules.property[isNewRules ? 2 : (isRenovation ? 1 : 0)];
+            result = copy.qualifies + " " + rule.text;
+          }
+        }
+        const output = detailPanel.querySelector(".afir-result");
+        output.innerHTML = "";
+        const title = document.createElement("strong");
+        title.textContent = copy.resultTitle;
+        const summary = document.createElement("p");
+        summary.textContent = result;
+        const existingObligations = document.createElement("p");
+        if (answers.building === "commercial" && answers.project === "renovation" && answers.spaces === "21") {
+          existingObligations.textContent = copy.renovationExisting + " " + rules.property[3].text;
+        }
+        const followup = document.createElement("p");
+        followup.textContent = copy.followup;
+        const disclaimer = document.createElement("p");
+        disclaimer.textContent = copy.disclaimer;
+        output.append(title, summary);
+        if (existingObligations.textContent) output.append(existingObligations);
+        output.append(followup, disclaimer);
+      }
+
+      function renderGeigExtra(mode) {
+        const copy = geigCheckCopy[getActiveLang()];
+        if (mode === "geig-plan") {
+          detailPanel.innerHTML = '<div class="afir-compass"><h4>' + copy.planTitle + '</h4><p>' + copy.planIntro + '</p><div class="afir-cards">' +
+            copy.plan.map(function (item) { return '<article class="afir-card"><strong>' + item.title + '</strong><p>' + item.text + '</p></article>'; }).join("") +
+            '</div></div>';
+          return;
+        }
+        const questions = copy.questions.filter(function (question) {
+          if (question.key === "period") return geigAnswers.project === "new" || geigAnswers.project === "renovation";
+          if (question.key === "renovation") return geigAnswers.project === "renovation";
+          return true;
+        });
+        detailPanel.innerHTML = '<div class="afir-compass"><h4>' + copy.title + '</h4><p>' + copy.intro + '</p><div class="afir-questions">' +
+          questions.map(function (question) {
+            return '<label>' + question.label + '<select data-geig-question="' + question.key + '"><option value="">' + copy.unknown + '</option>' +
+              question.options.map(function (option) { return '<option value="' + option[0] + '">' + option[1] + '</option>'; }).join("") + '</select></label>';
+          }).join("") + '</div><div class="afir-result"></div></div>';
+        detailPanel.querySelectorAll("[data-geig-question]").forEach(function (select) {
+          select.value = geigAnswers[select.dataset.geigQuestion];
+        });
+        updateGeigResult();
+      }
+
+      function updateAfirResult() {
+        const copy = regulatoryContent[getActiveLang()];
+        const results = [];
+        results.push(afirAnswers.public === "yes" ? copy.publicYes : afirAnswers.public === "no" ? copy.publicNo : copy.publicUnknown);
+        if (afirAnswers.public !== "no") {
+          if (afirAnswers.built === "yes" || afirAnswers.renovated === "yes") {
+            results.push(copy.smartYes);
+          } else if (afirAnswers.built === "no" && afirAnswers.renovated === "no") {
+            results.push(copy.smartNo);
+          } else {
+            results.push(copy.smartUnknown);
+          }
+        }
+        results.push(afirAnswers.network === "yes" ? copy.networkYes : afirAnswers.network === "no" ? copy.networkNo : copy.networkUnknown);
+        const nextSteps = [
+          afirAnswers.public === "yes" ? copy.nextPublic : afirAnswers.public === "no" ? copy.nextPrivate : copy.nextUnknown
+        ];
+        if (afirAnswers.public !== "no" && (afirAnswers.built === "yes" || afirAnswers.renovated === "yes")) {
+          nextSteps.push(copy.nextSmart);
+        }
+        nextSteps.push(copy.nextNetwork);
+        const result = detailPanel.querySelector(".afir-result");
+        result.innerHTML = '<strong>' + copy.resultTitle + '</strong><ul>' + results.map(function (text) {
+          return '<li>' + text + '</li>';
+        }).join("") + '</ul><strong>' + copy.nextTitle + '</strong><ul>' + nextSteps.map(function (text) {
+          return '<li>' + text + '</li>';
+        }).join("") + '</ul><p>' + copy.disclaimer + '</p>';
+      }
+
+      function renderRegulatoryMode(mode) {
+        if (currentTopicKey === "geig" && (mode === "geig-check" || mode === "geig-plan")) {
+          renderGeigExtra(mode);
+          return;
+        }
+        const copy = currentTopicKey === "geig" ? regulatoryContent[getActiveLang()].geig : regulatoryContent[getActiveLang()];
+        if (mode === "customer") {
+          const questions = [
+            ["public", copy.publicQuestion],
+            ["built", copy.builtQuestion],
+            ["renovated", copy.renovatedQuestion],
+            ["network", copy.networkQuestion]
+          ];
+          detailPanel.innerHTML = '<div class="afir-compass"><h4>' + copy.checkTitle + '</h4><p>' + copy.checkIntro + '</p>' +
+            '<div class="afir-questions">' + questions.map(function (question) {
+              return '<label>' + question[1] + '<select data-afir-question="' + question[0] + '">' +
+                '<option value="">' + copy.unknown + '</option><option value="yes">' + copy.yes + '</option><option value="no">' + copy.no + '</option></select></label>';
+            }).join("") + '</div><div class="afir-result"></div></div>';
+          detailPanel.querySelectorAll("[data-afir-question]").forEach(function (select) {
+            select.value = afirAnswers[select.dataset.afirQuestion];
+          });
+          updateAfirResult();
+          return;
+        }
+
+        const isTimeline = mode === "numbers";
+        const isHousing = mode === "housing";
+        const isParking = mode === "parking";
+        const isBuilding = isHousing || isParking;
+        const items = isTimeline ? copy.timeline : isHousing ? copy.housing : isParking ? copy.property : copy.requirements;
+        const title = isTimeline ? copy.timelineTitle : isHousing ? copy.housingTitle : isParking ? copy.propertyTitle : copy.requirementsTitle;
+        const intro = isTimeline ? copy.timelineIntro : isHousing ? copy.housingIntro : isParking ? copy.propertyIntro : "";
+        detailPanel.innerHTML = '<div class="afir-compass"><h4>' + title + '</h4>' +
+          (intro ? '<p>' + intro + '</p>' : '') +
+          '<div class="afir-cards' + (isBuilding ? ' geig-cards' : '') + '">' + items.map(function (item) {
+            return '<article class="afir-card"><strong>' + item.title + '</strong><p>' + item.text + '</p></article>';
+          }).join("") + '</div>' +
+          (isTimeline ? '<p>' + copy.timelineNote + '</p>' : '') +
+          (isBuilding ? '<p>' + (isHousing ? copy.housingNote : copy.propertyNote) + '</p><p>' + copy.transitionNote + '</p>' : '') + '</div>';
+      }
+
       function getActiveLang() {
         const lang = (document.documentElement.getAttribute("lang") || "de").toLowerCase();
         return lang === "en" ? "en" : "de";
@@ -3026,6 +3655,8 @@
       }
 
       const topicVariants = {
+        afir: { tone: "teal", profile: "alpha", modeOrder: ["easy", "numbers", "customer"] },
+        geig: { tone: "teal", profile: "alpha", modeOrder: ["housing", "parking", "geig-check", "geig-plan"] },
         netz: { tone: "teal", profile: "alpha", modeOrder: ["easy", "numbers", "customer"] },
         last: { tone: "blue", profile: "beta", modeOrder: ["numbers", "easy", "customer"] },
         energie: { tone: "amber", profile: "gamma", modeOrder: ["easy", "customer", "numbers"] },
@@ -3040,6 +3671,11 @@
 
       function applyModeOrder(order) {
         const normalizedOrder = Array.isArray(order) && order.length ? order : ["easy", "customer", "numbers"];
+        const domOrder = currentTopicKey === "afir" || currentTopicKey === "geig" ? normalizedOrder : ["easy", "customer", "numbers"];
+        domOrder.forEach(function (mode) {
+          const button = modeButtons.find(function (item) { return item.dataset.mode === mode; });
+          if (button) button.parentElement.appendChild(button);
+        });
         modeButtons.forEach(function (btn) {
           const index = normalizedOrder.indexOf(btn.dataset.mode || "easy");
           btn.style.order = String(index === -1 ? 99 : index);
@@ -3383,6 +4019,12 @@
       }
 
       function renderMode(mode, info) {
+        if (currentTopicKey === "afir" || currentTopicKey === "geig") {
+          renderRegulatoryMode(mode);
+          animatePanel();
+          return;
+        }
+
         const variant = topicVariants[currentTopicKey] || { profile: "alpha" };
         const profile = variant.profile || "alpha";
 
@@ -3427,6 +4069,17 @@
 
         modal.dataset.tone = variant.tone || "teal";
         applyModeOrder(variant.modeOrder);
+        const standardModeLabels = getActiveLang() === "en"
+          ? { easy: "Executive summary", customer: "Business value", numbers: "Data & options" }
+          : { easy: "Kernüberblick", customer: "Kundennutzen", numbers: "Zahlen & Optionen" };
+        const modeLabels = currentTopicKey === "afir" ? regulatoryContent[getActiveLang()].tabs
+          : currentTopicKey === "geig" ? regulatoryContent[getActiveLang()].geig.tabs
+          : standardModeLabels;
+        modeButtons.forEach(function (button) {
+          const label = modeLabels[button.dataset.mode];
+          button.hidden = !label;
+          if (label) button.textContent = label;
+        });
 
         const topicMedia = card.querySelector(".topic-media");
         let topicBackground = "";
@@ -3490,8 +4143,41 @@
           return '<p>' + paragraph + '</p>';
         }).join("");
         detailLongread.innerHTML =
-          '<h4>Projektkontext und Entscheidungsrelevanz</h4>' +
+          '<h4>' + (getActiveLang() === "en" ? "Project context and decision relevance" : "Projektkontext und Entscheidungsrelevanz") + '</h4>' +
           longReadHtml;
+
+        if (currentTopicKey === "afir" || currentTopicKey === "geig") {
+          const isAfir = currentTopicKey === "afir";
+          const related = document.createElement("p");
+          related.className = "detail-related";
+          related.append(document.createTextNode(getActiveLang() === "en"
+            ? "Public charging points at buildings can be subject to both laws. See also: "
+            : "Bei öffentlich zugänglichen Ladepunkten an Gebäuden können beide Regelwerke relevant sein. Siehe auch: "));
+          const link = document.createElement("a");
+          link.href = isAfir ? "#geig" : "#afir";
+          link.dataset.relatedTopic = isAfir ? "geig" : "afir";
+          link.textContent = isAfir ? "GEIG" : "AFIR";
+          related.appendChild(link);
+          detailLongread.appendChild(related);
+        }
+
+        detailSources.innerHTML = "";
+        detailSources.hidden = !(info.sources && info.sources.length);
+        if (!detailSources.hidden) {
+          const title = document.createElement("h4");
+          title.textContent = info.sourcesTitle;
+          const sources = document.createElement("div");
+          sources.className = "detail-sources";
+          info.sources.forEach(function (source) {
+            const link = document.createElement("a");
+            link.href = source.url;
+            link.textContent = source.label;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            sources.appendChild(link);
+          });
+          detailSources.append(title, sources);
+        }
 
         animateModalFresh();
 
@@ -3524,19 +4210,52 @@
       }
 
       cards.forEach(function (card) {
-        card.addEventListener("click", function (event) {
-          if (event.target.closest(".topic-link")) {
-            return;
-          }
+        card.addEventListener("click", function () {
+          afirAnswers = { public: "", built: "", renovated: "", network: "" };
+          geigAnswers = { building: "", project: "", spaces: "", period: "", renovation: "" };
           openModal(card);
         });
 
         card.addEventListener("keydown", function (event) {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
+            afirAnswers = { public: "", built: "", renovated: "", network: "" };
+            geigAnswers = { building: "", project: "", spaces: "", period: "", renovation: "" };
             openModal(card);
           }
         });
+      });
+
+      detailPanel.addEventListener("change", function (event) {
+        const select = event.target;
+        if (currentTopicKey === "geig" && select instanceof HTMLSelectElement && select.dataset.geigQuestion) {
+          const key = select.dataset.geigQuestion;
+          geigAnswers[key] = select.value;
+          if (key === "project") {
+            renderGeigExtra("geig-check");
+            detailPanel.querySelector('[data-geig-question="project"]').focus();
+          } else {
+            updateGeigResult();
+          }
+          return;
+        }
+        if (currentTopicKey !== "afir" || !(select instanceof HTMLSelectElement) || !select.dataset.afirQuestion) {
+          return;
+        }
+        afirAnswers[select.dataset.afirQuestion] = select.value;
+        updateAfirResult();
+      });
+
+      detailLongread.addEventListener("click", function (event) {
+        const link = event.target.closest("a[data-related-topic]");
+        if (!link) return;
+        const card = cards.find(function (item) { return item.dataset.topic === link.dataset.relatedTopic; });
+        if (card) {
+          event.preventDefault();
+          afirAnswers = { public: "", built: "", renovated: "", network: "" };
+          geigAnswers = { building: "", project: "", spaces: "", period: "", renovation: "" };
+          openModal(card);
+        }
       });
 
       modeButtons.forEach(function (button) {
@@ -3544,6 +4263,17 @@
           setMode(button.dataset.mode || "easy");
         });
       });
+
+      const languageToggle = document.querySelector(".lang-toggle");
+      if (languageToggle) {
+        languageToggle.addEventListener("click", function () {
+          if (!modal.hidden && (currentTopicKey === "afir" || currentTopicKey === "geig") && lastTrigger) {
+            const previousMode = currentMode;
+            openModal(lastTrigger);
+            setMode(previousMode);
+          }
+        });
+      }
 
       modalClose.addEventListener("click", closeModal);
 
